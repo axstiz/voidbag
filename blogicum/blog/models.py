@@ -6,7 +6,11 @@ User = get_user_model()
 
 
 class Location(models.Model):
-    name = models.CharField(max_length=256, verbose_name='Название места')
+    """Model representing a geographical location."""
+    name = models.CharField(
+        max_length=256,
+        verbose_name='Название места'
+    )
     is_published = models.BooleanField(
         default=True,
         verbose_name='Опубликовано',
@@ -26,8 +30,14 @@ class Location(models.Model):
 
 
 class Category(models.Model):
-    title = models.CharField(max_length=256, verbose_name='Заголовок')
-    description = models.TextField(verbose_name='Описание')
+    """Model representing a thematic category for posts."""
+    title = models.CharField(
+        max_length=256,
+        verbose_name='Заголовок'
+    )
+    description = models.TextField(
+        verbose_name='Описание'
+    )
     slug = models.SlugField(
         unique=True,
         verbose_name='Идентификатор',
@@ -52,8 +62,14 @@ class Category(models.Model):
 
 
 class Post(models.Model):
-    title = models.CharField(max_length=256, verbose_name='Заголовок')
-    text = models.TextField(verbose_name='Текст')
+    """Model representing a blog post."""
+    title = models.CharField(
+        max_length=256,
+        verbose_name='Заголовок'
+    )
+    text = models.TextField(
+        verbose_name='Текст'
+    )
     pub_date = models.DateTimeField(
         verbose_name='Дата и время публикации',
         help_text='Если установить дату и время в будущем — можно делать отложенные публикации.'

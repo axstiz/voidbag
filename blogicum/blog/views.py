@@ -23,7 +23,6 @@ def index(request):
     return render(request, 'blog/index.html', context)
 
 
-
 def post_detail(request, id):
     """View function for the post detail page."""
     post = get_object_or_404(

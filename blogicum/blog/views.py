@@ -8,12 +8,14 @@ from blog.models import Category, Post
 
 categories = ['travel', 'not-my-day']
 
+
 def get_base_filter():
     return {
         'is_published': True,
         'pub_date__lte': timezone.now(),
         'category__is_published': True
     }
+
 
 def index(request):
     """View function for the main page of the blog."""

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>{{ post.location }}. {{ post.date }}</title>
+{% endblock %}
+
+{% block content %}
+    <h1>{{ post.location }}. {{ post.date }}</h1>
+    <article>
+        <ul>
+            <li>
+                Место: {{ post.location }}
+            </li>
+            <li>
+                Дата: {{ post.date }}
+            </li>
+            <li>
+                Категория: <a href="{% url 'blog:category_posts' category_slug=post.category %}">{{ post.category }}</a>
+            </li>
+        </ul>
+        <p>
+            {{ post.text|safe }}
+        </p>
+            </article>
+{% endblock %}

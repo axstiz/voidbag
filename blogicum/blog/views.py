@@ -21,7 +21,7 @@ def index(request):
     """View function for the main page of the blog."""
     post_list = Post.objects.select_related('category').filter(
         **get_base_filter()
-    ).order_by('-pub_date')[:5]
+    )[:5]
 
     context = {
         'post_list': post_list
@@ -51,8 +51,7 @@ def category_posts(request, category_slug):
         raise Http404
 
     post_list = Post.objects.select_related('category').filter(
-        is_published=True,
-        pub_date__lte=timezone.now(),
+        **get_base_filter(),
         category=category
     )
 

@@ -1,76 +1,32 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import Http404
+from datetime import datetime
 
 
-posts = [
-    {
-        'id': 0,
-        'location': 'Остров отчаянья',
-        'date': '30 сентября 1659 года',
-        'category': 'travel',
-        'text': '''Наш корабль, застигнутый в открытом море
-                страшным штормом, потерпел крушение.
-                Весь экипаж, кроме меня, утонул; я же,
-                несчастный Робинзон Крузо, был выброшен
-                полумёртвым на берег этого проклятого острова,
-                который назвал островом Отчаяния.''',
-    },
-    {
-        'id': 1,
-        'location': 'Остров отчаянья',
-        'date': '1 октября 1659 года',
-        'category': 'not-my-day',
-        'text': '''Проснувшись поутру, я увидел, что наш корабль сняло
-                с мели приливом и пригнало гораздо ближе к берегу.
-                Это подало мне надежду, что, когда ветер стихнет,
-                мне удастся добраться до корабля и запастись едой и
-                другими необходимыми вещами. Я немного приободрился,
-                хотя печаль о погибших товарищах не покидала меня.
-                Мне всё думалось, что, останься мы на корабле, мы
-                непременно спаслись бы. Теперь из его обломков мы могли бы
-                построить баркас, на котором и выбрались бы из этого
-                гиблого места.''',
-    },
-    {
-        'id': 2,
-        'location': 'Остров отчаянья',
-        'date': '25 октября 1659 года',
-        'category': 'not-my-day',
-        'text': '''Всю ночь и весь день шёл дождь и дул сильный
-                порывистый ветер. 25 октября.  Корабль за ночь разбило
-                в щепки; на том месте, где он стоял, торчат какие-то
-                жалкие обломки,  да и те видны только во время отлива.
-                Весь этот день я хлопотал  около вещей: укрывал и
-                укутывал их, чтобы не испортились от дождя.''',
-    },
-]
+from blog.models import Category, Post
+
 categories = ['travel', 'not-my-day']
 
 
 def index(request):
-    context = {'posts': reversed(posts)}
+    context = {'post_list': Post.objects.select_related('category')
+    .filter(is_published=True, pub_date__lte=datetime.now(), category__is_published=True).order_by('pub_date')[:5]}
+    if len(context['post_list']) == 0:
+        raise Http404
     return render(request, 'blog/index.html', context)
 
 
 def post_detail(request, id):
-    # Ищем пост по id вручную, так как используем список словарей
-    post = next((p for p in posts if p['id'] == id), None)
-    if post is None:
-        raise Http404("Пост не найден")
-    context = {'post': post}
+    context = {'post': get_object_or_404(Post.objects.select_related('category','author'), pk=id, is_published=True,
+    pub_date__lte=datetime.now(), category__is_published=True)}
     return render(request, 'blog/detail.html', context)
 
 
 def category_posts(request, category_slug):
-    # Фильтруем посты по категории
-    filtered_posts = [post for post in posts
-                      if post['category'] == category_slug]
-    # Добавим больше данных в контекст
-    context = {
-        'category': {
-            'slug': category_slug,
-            'title': f'Публикации в категории - {category_slug}',
-        },
-        'posts': filtered_posts,
-    }
+    context = {'category': Category.objects.get(slug=category_slug),
+        'post_list': Post.objects.select_related('category')
+    .filter(is_published=True, pub_date__lte=datetime.now(), category__is_published=True,
+            category__slug = category_slug)}
+    if len(context['post_list']) == 0:
+        raise Http404
     return render(request, 'blog/category.html', context)

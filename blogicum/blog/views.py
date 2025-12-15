@@ -23,6 +23,7 @@ def index(request):
     return render(request, 'blog/index.html', context)
 
 
+
 def post_detail(request, id):
     """View function for the post detail page."""
     post = get_object_or_404(
@@ -37,6 +38,7 @@ def post_detail(request, id):
         'post': post
     }
     return render(request, 'blog/detail.html', context)
+
 
 
 def category_posts(request, category_slug):
@@ -57,3 +59,4 @@ def category_posts(request, category_slug):
         'post_list': post_list
     }
     return render(request, 'blog/category.html', context)
+

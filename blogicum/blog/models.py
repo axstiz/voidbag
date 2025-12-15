@@ -7,6 +7,7 @@ User = get_user_model()
 
 class Location(models.Model):
     """Model representing a geographical location."""
+
     name = models.CharField(
         max_length=256,
         verbose_name='Название места'
@@ -31,6 +32,7 @@ class Location(models.Model):
 
 class Category(models.Model):
     """Model representing a thematic category for posts."""
+
     title = models.CharField(
         max_length=256,
         verbose_name='Заголовок'
@@ -63,6 +65,7 @@ class Category(models.Model):
 
 class Post(models.Model):
     """Model representing a blog post."""
+
     title = models.CharField(
         max_length=256,
         verbose_name='Заголовок'

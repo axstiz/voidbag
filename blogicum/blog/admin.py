@@ -2,7 +2,6 @@ from django.contrib import admin
 
 from blog.models import Category, Location, Post
 
-
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = (
@@ -21,8 +20,6 @@ class CategoryAdmin(admin.ModelAdmin):
         'is_published',
     )
 
-
-
 @admin.register(Location)
 class LocationAdmin(admin.ModelAdmin):
     list_display = (
@@ -39,7 +36,6 @@ class LocationAdmin(admin.ModelAdmin):
     list_filter = (
         'is_published',
     )
-
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):

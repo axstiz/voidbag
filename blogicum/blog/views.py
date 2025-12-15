@@ -1,4 +1,4 @@
-from datetime import datetime
+from django.utils import timezone
 
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
@@ -8,13 +8,17 @@ from blog.models import Category, Post
 
 categories = ['travel', 'not-my-day']
 
+def get_base_filter():
+    return {
+        'is_published': True,
+        'pub_date__lte': timezone.now(),
+        'category__is_published': True
+    }
 
 def index(request):
     """View function for the main page of the blog."""
     post_list = Post.objects.select_related('category').filter(
-        is_published=True,
-        pub_date__lte=datetime.now(),
-        category__is_published=True
+        **get_base_filter()
     ).order_by('-pub_date')[:5]
 
     context = {
@@ -28,9 +32,7 @@ def post_detail(request, id):
     post = get_object_or_404(
         Post.objects.select_related('category', 'author'),
         pk=id,
-        is_published=True,
-        pub_date__lte=datetime.now(),
-        category__is_published=True
+        **get_base_filter()
     )
 
     context = {
@@ -48,7 +50,7 @@ def category_posts(request, category_slug):
 
     post_list = Post.objects.select_related('category').filter(
         is_published=True,
-        pub_date__lte=datetime.now(),
+        pub_date__lte=timezone.now(),
         category=category
     )
 

@@ -5,13 +5,9 @@ from django.db import models
 User = get_user_model()
 
 
-class Location(models.Model):
-    """Model representing a geographical location."""
+class BaseModel(models.Model):
+    """Abstract base model for common fields."""
 
-    name = models.CharField(
-        max_length=256,
-        verbose_name='Название места'
-    )
     is_published = models.BooleanField(
         default=True,
         verbose_name='Опубликовано',
@@ -23,6 +19,18 @@ class Location(models.Model):
     )
 
     class Meta:
+        abstract = True
+
+
+class Location(BaseModel):
+    """Model representing a geographical location."""
+
+    name = models.CharField(
+        max_length=256,
+        verbose_name='Название места'
+    )
+
+    class Meta:
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
 
@@ -30,7 +38,7 @@ class Location(models.Model):
         return self.name
 
 
-class Category(models.Model):
+class Category(BaseModel):
     """Model representing a thematic category for posts."""
 
     title = models.CharField(
@@ -46,15 +54,6 @@ class Category(models.Model):
         help_text='Идентификатор страницы для URL;'
                   ' разрешены символы латиницы, цифры, дефис и подчёркивание.'
     )
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name='Опубликовано',
-        help_text='Снимите галочку, чтобы скрыть публикацию.'
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено'
-    )
 
     class Meta:
         verbose_name = 'категория'
@@ -64,7 +63,7 @@ class Category(models.Model):
         return self.title
 
 
-class Post(models.Model):
+class Post(BaseModel):
     """Model representing a blog post."""
 
     title = models.CharField(
@@ -96,15 +95,6 @@ class Post(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         verbose_name='Категория'
-    )
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name='Опубликовано',
-        help_text='Снимите галочку, чтобы скрыть публикацию.'
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено'
     )
 
     class Meta:
